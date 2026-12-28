@@ -1,0 +1,22 @@
+.cena { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
+
+.pausar {
+  position: absolute;
+  z-index: 2;
+  right: var(--margem);
+  bottom: 28px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--texto-suave);
+  border-radius: 50%;
+  background: rgb(3 11 30 / 0.5);
+}
+.pausar:hover { border-color: var(--texto); background: var(--texto); color: var(--fundo); }
+
+@media (max-width: 760px) {
+  .cena { inset: auto 0 0; height: 480px; object-position: 80% 50%; mask-image: linear-gradient(transparent, #000 24%); }
+  .pausar { bottom: 16px; }
+}

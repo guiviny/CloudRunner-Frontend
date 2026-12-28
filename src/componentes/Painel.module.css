@@ -1,0 +1,17 @@
+.painel {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--cor, var(--linha));
+  border-radius: 16px;
+  background: var(--superficie);
+}
+.painel > h2 { margin-bottom: 16px; }
+
+.aviso { display: grid; gap: 12px; justify-items: start; }
+.aviso ul { padding-left: 1.2em; list-style: disc; }
+.erro { --cor: var(--erro); }
+.erro strong { color: var(--erro); }
+.info { --cor: var(--realce); }
+
+.carregando { padding: 32px 0; color: var(--realce); font-family: var(--fonte); }
+.carregando::after { content: '_'; animation: cursor 1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }

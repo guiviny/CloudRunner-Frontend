@@ -1,0 +1,37 @@
+.acerto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.nota { color: var(--texto-suave); }
+
+.placar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.trofeus { color: var(--realce); font-size: 1.25rem; font-weight: 600; }
+.trofeus strong { margin-right: 4px; color: var(--texto); font-size: clamp(3rem, 8vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.proxima { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+
+/* Sem espaço entre as raias: a linha de chegada atravessa todas */
+.raia {
+  display: grid;
+  grid-template: 'topico pista percentual botao' auto 'resumo pista percentual botao' auto / minmax(0, 190px) minmax(0, 1fr) 3.4em auto;
+  align-items: center;
+  column-gap: 16px;
+}
+.raia + .raia { border-top: 1px solid var(--linha); }
+.topico { grid-area: topico; align-self: end; padding-top: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.resumo { display: grid; grid-area: resumo; align-self: start; padding-bottom: 14px; color: var(--texto-suave); font-size: 1rem; line-height: 1.35; }
+.nivel { color: var(--realce); font-weight: 600; }
+.percentual { grid-area: percentual; justify-self: end; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.raia > a { grid-area: botao; }
+
+.pista { grid-area: pista; align-self: stretch; display: flex; align-items: center; padding-right: 24px; background: conic-gradient(var(--texto-suave) 25%, transparent 0 50%, var(--texto-suave) 0 75%, transparent 0) right / 16px 16px repeat-y; forced-color-adjust: none; }
+.percurso { flex: 1; min-width: 0; }
+/* Anda junto com a barra sem sair da pista: em 0% fica todo depois da largada e em 100%, todo antes da chegada */
+.mascote { position: relative; left: calc(var(--percentual) * 1%); width: 104px; margin-bottom: -2px; translate: calc(var(--percentual) * -1%) 0; animation: avancar 1.2s cubic-bezier(0.3, 0, 0.3, 1); }
+.trechos { height: 10px; border-radius: 3px; background: var(--linha); overflow: hidden; mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent 0 10%); }
+.trechos div { width: calc(var(--percentual) * 1%); height: 100%; background: var(--azul); animation: percorrer 1.2s cubic-bezier(0.3, 0, 0.3, 1); }
+.conquistado .trechos div { background: var(--revisar); }
+
+@keyframes avancar { from { left: 0; translate: 0; } }
+@keyframes percorrer { from { width: 0; } }
+
+@media (max-width: 720px) {
+  .raia { grid-template: 'topico percentual' auto 'pista pista' auto 'resumo botao' auto / minmax(0, 1fr) auto; row-gap: 10px; padding: 16px 0; }
+  .topico, .resumo { align-self: center; padding: 0; }
+}

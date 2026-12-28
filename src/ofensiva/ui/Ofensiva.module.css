@@ -1,0 +1,8 @@
+.ofensiva { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+
+.sequencia { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.cena { flex: none; width: clamp(150px, 24vw, 210px); }
+.texto { display: grid; flex: 1 1 200px; gap: 4px; min-width: 0; }
+.atual { color: var(--realce); font-size: 1.25rem; font-weight: 600; }
+.atual strong { color: var(--texto); font-size: clamp(3rem, 8vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.nota { color: var(--texto-suave); }

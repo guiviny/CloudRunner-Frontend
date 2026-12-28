@@ -1,0 +1,48 @@
+.prova {
+  display: grid;
+  align-content: start;
+  min-height: 100dvh;
+  background: linear-gradient(rgb(3 11 30 / 0.94), rgb(3 11 30 / 0.72)) fixed, url('../imagens/mar-de-nuvens.webp') 50% 100% / cover fixed var(--fundo);
+}
+.prova > * { min-width: 0; }
+
+.lado { display: flex; flex-direction: column; padding: 0 var(--margem) 40px; }
+
+.barra {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 calc(var(--margem) * -1);
+  padding: 12px var(--margem);
+  background: var(--fundo);
+}
+.marca { flex: none; width: 210px; }
+.tempo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+
+.principal { display: grid; gap: 22px; width: 100%; max-width: 780px; margin: 0 auto; padding-top: 24px; }
+.situacao { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; color: var(--texto-suave); }
+.contagem { font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: normal; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.legenda { color: var(--texto-suave); font-size: 1rem; }
+.mapa { padding: 0 var(--margem); }
+
+@media (max-width: 899px) {
+  /* No celular, só o tempo acompanha a rolagem */
+  .marca { display: none; }
+  .tempo { font-size: 1rem; }
+}
+@media (min-width: 900px) {
+  .lado { min-height: 100dvh; }
+  .barra { padding-block: 20px 14px; background: linear-gradient(var(--fundo) 80%, transparent); }
+  .principal { margin: auto; }
+
+  .comTorre { grid-template-columns: 320px minmax(0, 1fr); }
+  .mapa { grid-area: 1 / 1; padding: 0 24px 0 32px; }
+  .comTorre .lado { grid-area: 1 / 2; padding-left: 24px; }
+  .comTorre .barra { margin-left: -24px; padding-left: 24px; }
+  .comTorre .principal { margin-inline: 0; }
+}

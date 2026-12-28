@@ -1,0 +1,9 @@
+.alca { fill: none; stroke: var(--azul); stroke-width: 16; stroke-linejoin: round; }
+.luz { fill: var(--revisar); }
+.sombra { fill: #5c8dff; }
+.borda { fill: var(--texto); }
+.nuvem { fill: var(--texto); }
+.base { fill: var(--azul); }
+.placa { fill: var(--texto); }
+
+.pequeno { width: 22px; height: 22px; flex: none; vertical-align: -4px; margin-left: 8px; color: var(--realce); }

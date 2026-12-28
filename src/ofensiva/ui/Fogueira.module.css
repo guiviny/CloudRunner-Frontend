@@ -1,0 +1,10 @@
+.fogueira { display: block; width: 100%; height: auto; }
+
+/* O fogo dança ao abrir a tela e para: movimento sem fim distrai */
+.chama { animation: chama 0.35s ease-in-out 12 alternate; }
+.sopro { animation: sopro 0.8s ease-out 4; }
+.chuva { animation: chuva 0.5s linear 6; }
+
+@keyframes chama { to { transform: scale(0.92, 1.1) skewX(3deg); } }
+@keyframes sopro { from { opacity: 0; transform: translate(-14px, -8px); } }
+@keyframes chuva { from { opacity: 0; transform: translate(6px, -20px); } }

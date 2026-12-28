@@ -1,0 +1,31 @@
+.abrir {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--realce);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.abrir:hover { color: var(--texto); }
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+.opcoes[hidden] { display: none; }
+.opcoes p { width: 100%; color: var(--texto-suave); }
+
+.grupo { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.grupo legend { color: var(--texto-suave); }
+.grupo label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.grupo input { width: 18px; height: 18px; margin: 0; accent-color: var(--realce); }

@@ -1,0 +1,60 @@
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--texto);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.simbolo { fill: currentColor; stroke: none; }
+.corredor { display: block; width: 100%; height: auto; overflow: visible; fill: var(--texto); }
+.nuvem { fill: var(--realce); }
+
+/* Eixos das pernas, nas coordenadas do desenho: quadril e joelho */
+.tras { transform-origin: 104px 144px; }
+.tras .canela { transform-origin: 78px 189.03px; }
+.frente { transform-origin: 164px 144px; }
+.frente .canela { transform-origin: 209.03px 170px; }
+
+/* Com o mouse em cima, a nuvem corre. Só onde há mouse: no toque, o hover ficaria preso. */
+@media (hover: hover) {
+  .logo:hover { --correr: 0.56s infinite; }
+}
+/* Pelo teclado corre alguns passos e para, porque o foco pode ficar parado ali */
+a:focus-visible > .logo { --correr: 0.56s 5; }
+
+.corpo { animation: pulo ease-in-out var(--correr, 0s 0); }
+.tras { animation: coxa-tras ease-in-out var(--correr, 0s 0); }
+.frente { animation: coxa-frente ease-in-out var(--correr, 0s 0); }
+.tras .canela { animation: joelho-tras linear var(--correr, 0s 0); }
+.frente .canela { animation: joelho-frente linear var(--correr, 0s 0); }
+
+/* Na metade do ciclo as pernas trocam de lugar: o quadril de uma vai para o da outra. Começam e terminam na pose parada. */
+@keyframes pulo {
+  0%, 50%, 100% { transform: none; }
+  25%, 75% { transform: translateY(-22px); }
+}
+@keyframes coxa-tras {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(60px) rotate(-90deg); }
+}
+@keyframes coxa-frente {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(-60px) rotate(90deg); }
+}
+/* O joelho dobra mais quando a perna volta para a frente e quase estica quando empurra o chão */
+@keyframes joelho-tras {
+  0%, 100% { transform: none; }
+  25% { transform: rotate(45deg); }
+  50% { transform: rotate(15deg); }
+  75% { transform: rotate(-45deg); }
+}
+@keyframes joelho-frente {
+  0%, 100% { transform: none; }
+  25% { transform: rotate(-60deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(30deg); }
+}

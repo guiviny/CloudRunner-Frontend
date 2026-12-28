@@ -1,0 +1,52 @@
+.torre { display: flex; flex-direction: column; min-width: 0; }
+
+.nuvem { flex: none; align-self: center; width: 116px; }
+.nuvem path { fill: var(--azul); }
+.cabo { flex: 1 0 18px; align-self: center; width: 3px; background: var(--azul); }
+
+.predio {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  min-height: 0;
+  padding: 14px;
+  border: 1px solid var(--azul);
+  border-bottom: 0;
+  background: var(--superficie);
+}
+.andar { display: grid; flex: 0 1 44px; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; min-height: 44px; }
+
+.janela { padding: 0; border: 2px solid transparent; background: var(--superficie-alta); color: var(--texto-suave); font: 600 1rem/1 var(--fonte); font-variant-numeric: tabular-nums; }
+.janela:hover { border-color: var(--texto); }
+.janela:focus-visible { outline-offset: 1px; }
+.respondida { background: var(--azul); color: #fff; }
+/* Só a borda: marcada para revisar e ainda em branco */
+.revisar { border-color: var(--revisar); color: var(--revisar); }
+.revisar.respondida { background: var(--revisar); color: var(--fundo); }
+.janela[aria-current] { background: var(--texto); color: var(--fundo); }
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.tracos { display: flex; flex: 1; gap: clamp(1px, 0.25vw, 3px); min-width: 0; height: 6px; }
+.tracos span { flex: 1; min-width: 0; background: var(--linha); }
+.tracos .respondida { background: var(--azul); }
+.tracos .revisar { background: var(--revisar); }
+.tracos [data-atual] { background: var(--texto); scale: 1 2; }
+.verTodas { color: var(--texto-suave); font-size: 1rem; }
+.linha:hover .verTodas { color: var(--texto); }
+.todas { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 4px; padding-bottom: 12px; }
+.todas .janela { min-height: 44px; }
+
+@media (min-width: 900px) {
+  .torre { position: sticky; top: 0; height: 100dvh; padding-top: 20px; }
+  /* Em janelas baixas, os andares encolhem para a torre inteira caber */
+  .andar { min-height: 26px; }
+}

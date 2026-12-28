@@ -1,0 +1,14 @@
+.mascote { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Todos se mexem um pouco ao abrir a tela e param: movimento sem fim distrai */
+.sono { animation: sono 1.6s ease-in-out 2; }
+.esforco { transform-origin: 140px 230px; animation: esforco 0.6s ease-in-out 3; }
+.vento { animation: vento 0.4s linear 4; }
+.propulsor { transform-origin: 34px 196px; animation: propulsor 0.2s ease-in-out 10 alternate; }
+.salto { animation: salto 0.6s ease-in-out 1.1s 3; }
+
+@keyframes sono { 0% { opacity: 0; transform: translate(-14px, 20px); } 60%, 100% { opacity: 1; transform: none; } }
+@keyframes esforco { 50% { transform: scaleY(0.9); } }
+@keyframes vento { from { transform: translateX(16px); } to { transform: translateX(-16px); } }
+@keyframes propulsor { to { transform: scaleX(0.7); } }
+@keyframes salto { 0%, 100% { transform: none; } 30% { transform: translateY(18px); } 65% { transform: translateY(-14px); } }

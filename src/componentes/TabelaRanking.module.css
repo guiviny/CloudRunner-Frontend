@@ -1,0 +1,5 @@
+.posicao { width: 4.5rem; font-family: var(--fonte); color: var(--texto-suave); }
+.apelido { overflow-wrap: anywhere; font-weight: 600; }
+.podio .posicao { color: var(--texto); font-weight: 700; }
+.eu { background: var(--superficie-alta); box-shadow: inset 3px 0 var(--realce); }
+.voce { margin-left: 8px; color: var(--realce); font: 0.875rem var(--fonte); }

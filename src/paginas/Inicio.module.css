@@ -1,0 +1,38 @@
+.abertura {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: clamp(700px, 100svh, 900px);
+  overflow: hidden;
+}
+/* As nuvens se desfazem no fundo da página */
+.abertura::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(rgb(3 11 30 / 0), var(--fundo) 97%); }
+
+.chamada { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: start; max-width: 720px; padding: clamp(132px, 19svh, 180px) var(--margem) 0; }
+.chamada h1 { max-width: 9em; font-size: clamp(2.5rem, 6.2vw, 5rem); line-height: 1; }
+.chamada > p { max-width: 27em; font-size: 1.25rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+.faixa { display: grid; gap: 36px; max-width: calc(1240px + 2 * var(--margem)); margin: 0 auto; padding: 72px var(--margem); }
+.faixa > * { min-width: 0; }
+.faixa:last-child { padding-bottom: 112px; }
+.texto { display: grid; gap: 16px; align-content: start; }
+.texto h2 { font-size: clamp(2.125rem, 4.2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; }
+.texto p { max-width: 38ch; color: var(--texto-suave); }
+
+.janelas { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: clamp(3px, 0.6vw, 8px); }
+.janelas span { aspect-ratio: 1 / 1.12; background: var(--superficie-alta); }
+.janelas .acesa { background: var(--azul); }
+.janelas .acesa:nth-child(4n + 1) { background: var(--revisar); }
+.janelas .atual { background: #fff; box-shadow: 0 0 34px 4px var(--realce); }
+
+@media (min-width: 860px) {
+  .faixa { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+}
+@media (max-width: 760px) {
+  /* No celular, o texto vem primeiro e a torre aparece embaixo dele */
+  .abertura { min-height: 0; padding-bottom: 400px; background: linear-gradient(#08154a 70%, var(--fundo) 95%); }
+  .abertura::after { height: 150px; }
+  .chamada { gap: 18px; padding-top: 148px; }
+  .chamada > p { font-size: 1.125rem; }
+}

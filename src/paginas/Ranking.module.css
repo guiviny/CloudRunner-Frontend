@@ -1,0 +1,11 @@
+.quadro { display: grid; gap: 28px; }
+.quadro > * { min-width: 0; }
+.lista { display: grid; gap: 28px; align-content: start; }
+.trofeu { width: 132px; justify-self: center; }
+
+@media (min-width: 860px) {
+  .quadro { grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 300px); gap: 72px; align-items: start; }
+  /* Acompanha a rolagem da lista, que pode ter 100 linhas */
+  .trofeu { position: sticky; top: 32px; grid-area: 1 / 2; width: 100%; }
+  .lista { grid-area: 1 / 1; }
+}

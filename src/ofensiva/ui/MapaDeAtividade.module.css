@@ -1,0 +1,41 @@
+/* A célula cresce até ocupar a largura; este é só o mínimo, para o ano caber sem rolagem fora do celular */
+.quadro { --celula: 8px; --vao: clamp(2px, 0.3vw, 3px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+.rolagem { overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--linha) transparent; }
+/* max-content mantém os dias da semana presos à esquerda até o fim da rolagem */
+.mapa { display: grid; grid-template-columns: auto 1fr; gap: 6px 0; min-width: max-content; color: var(--texto-suave); font-size: 0.75rem; line-height: 1; }
+
+.meses, .dias { display: grid; grid-template-columns: repeat(var(--semanas), minmax(var(--celula), 1fr)); gap: var(--vao); }
+.meses { grid-column: 2; }
+/* Largura zero: o nome do mês nunca alarga a coluna, que precisa bater com a dos dias */
+.meses span { width: 0; white-space: nowrap; }
+
+.semana { position: sticky; left: 0; display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); gap: var(--vao); align-items: center; padding-right: 8px; background: var(--superficie); }
+/* Altura zero: o texto não pode esticar a linha, senão o dia, que é quadrado, também alarga */
+.semana span { line-height: 0; }
+.dias { grid-template-rows: repeat(7, auto); grid-auto-flow: column; }
+
+/* Do azul-noite ao branco, em passos de claridade parecidos */
+.dia { aspect-ratio: 1; border-radius: 3px; background: var(--cor); }
+.dia[data-nivel='0'] { --cor: color-mix(in srgb, var(--linha) 40%, var(--superficie-alta)); --cheio: 0%; }
+.dia[data-nivel='1'] { --cor: color-mix(in srgb, var(--azul) 50%, var(--superficie-alta)); --cheio: 25%; }
+.dia[data-nivel='2'] { --cor: var(--azul); --cheio: 50%; }
+.dia[data-nivel='3'] { --cor: var(--realce); --cheio: 75%; }
+.dia[data-nivel='4'] { --cor: var(--texto); --cheio: 100%; }
+.dias .dia:hover { outline: 2px solid var(--texto-suave); outline-offset: -2px; }
+
+.rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; color: var(--texto-suave); font-size: 0.9375rem; }
+.legenda { display: flex; align-items: center; gap: var(--vao); }
+.legenda .dia { width: 14px; }
+.legenda .dia:first-of-type { margin-left: 5px; }
+.legenda .dia:last-of-type { margin-right: 5px; }
+
+/* No celular o ano não cabe: melhor rolar do que encolher os dias */
+@media (max-width: 760px) {
+  .quadro { --celula: 12px; --vao: 3px; }
+}
+
+/* O alto contraste apagaria os fundos: os níveis passam a misturar as duas cores do sistema */
+@media (forced-colors: active) {
+  .dia { forced-color-adjust: none; border: 1px solid CanvasText; background: color-mix(in srgb, CanvasText var(--cheio), Canvas); }
+}

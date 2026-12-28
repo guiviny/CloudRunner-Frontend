@@ -1,0 +1,22 @@
+:root {
+  /* Predominante: azul-noite e seus tons */
+  --fundo: #030b1e;
+  --superficie: #0a1636;
+  --superficie-alta: #14234f;
+  --linha: #2a4178;
+  --selecao: #10296b;
+  /* Secundária: branco azulado */
+  --texto: #f4f8ff;
+  --texto-suave: #b4c3e4;
+  /* Destaque: azul elétrico; em textos e bordas finas, o tom claro, que é legível sobre o fundo */
+  --azul: #1f5eff;
+  --realce: #8fb2ff;
+  --revisar: #a9c8ff;
+  /* Só para erro, resposta errada, exclusão e fim do tempo */
+  --erro: #ff8095;
+
+  --fonte: 'Red Hat Display Variable', 'Segoe UI', sans-serif;
+
+  --largura: 1120px;
+  --margem: clamp(16px, 4.4vw, 56px);
+}

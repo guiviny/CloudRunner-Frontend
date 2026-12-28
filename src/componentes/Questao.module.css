@@ -1,0 +1,37 @@
+.questao { display: grid; gap: 18px; }
+.topico { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--realce); font: 0.9375rem var(--fonte); }
+.dificuldade { color: var(--texto-suave); }
+.enunciado { padding: 0; font-size: clamp(1.25rem, 2.4vw, 1.5rem); font-weight: 600; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+.instrucao { margin: 10px 0 14px; color: var(--texto-suave); }
+
+.alternativas { display: grid; gap: 10px; }
+.alternativa {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 13px 16px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--superficie);
+  cursor: pointer;
+}
+.alternativa:has(input:disabled) { cursor: default; }
+.alternativa:hover:not(:has(input:disabled)) { border-color: var(--realce); }
+.alternativa:has(input:checked) { border-color: var(--realce); background: var(--selecao); }
+.alternativa:has(input:focus-visible) { outline: 2px solid var(--texto); outline-offset: 2px; }
+.alternativa input { width: 18px; height: 18px; margin: 0; translate: 0 3px; accent-color: var(--realce); outline: 0; }
+.letra { font-family: var(--fonte); color: var(--texto-suave); }
+.texto { overflow-wrap: anywhere; }
+.marca { grid-column: 3; font: 0.9375rem var(--fonte); }
+
+.alternativa.certa:has(input) { border-color: var(--realce); }
+.certa .marca { color: var(--realce); }
+.alternativa.errada:has(input) { border-color: var(--erro); }
+.errada .marca { color: var(--erro); }
+
+.correcao { display: grid; gap: 6px; padding-left: 16px; border-left: 4px solid var(--cor); }
+.correcao strong { color: var(--cor); font-size: 1.25rem; }
+.correcao p { max-width: 70ch; white-space: pre-line; overflow-wrap: anywhere; }
+.acerto { --cor: var(--realce); }
+.falha { --cor: var(--erro); }

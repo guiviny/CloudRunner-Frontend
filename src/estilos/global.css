@@ -1,0 +1,65 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  background: var(--fundo);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--texto);
+  font: 400 1.125rem/1.5 var(--fonte);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { line-height: 1.1; font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.035em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.02em; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* Os marcadores do navegador vêm num cinza que destoa do azul. No alto contraste, valem os do sistema. */
+@media (forced-colors: none) {
+  input:is([type='radio'], [type='checkbox']) {
+    display: inline-grid;
+    flex: none;
+    place-content: center;
+    appearance: none;
+    border: 1.5px solid var(--texto-suave);
+    border-radius: 5px;
+  }
+  input[type='radio'] { border-radius: 50%; }
+  input:is([type='radio'], [type='checkbox']):checked { border-color: var(--texto); background: var(--texto); }
+  input:is([type='radio'], [type='checkbox']):checked::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--azul); }
+  input[type='checkbox']:checked::before { width: 11px; height: 11px; border-radius: 0; clip-path: polygon(12% 48%, 0 62%, 40% 100%, 100% 20%, 86% 8%, 38% 72%); }
+}
+a { color: var(--realce); text-underline-offset: 3px; }
+
+:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+::selection { background: var(--realce); color: var(--fundo); }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  color: var(--texto-suave);
+  font: 400 0.875rem var(--fonte);
+  text-align: left;
+}
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--linha); }
+.numero { font-family: var(--fonte); text-align: right; font-variant-numeric: tabular-nums; }
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
